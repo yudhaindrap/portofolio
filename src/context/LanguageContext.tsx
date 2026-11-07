@@ -1,0 +1,44 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+
+type Language = 'en' | 'id';
+
+interface LanguageContextType {
+  lang: Language;
+  setLang: (lang: Language) => void;
+  toggleLang: () => void;
+  t: (en: string, id: string) => string;
+}
+
+const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+
+export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [lang, setLang] = useState<Language>(() => {
+    const saved = localStorage.getItem('pref_lang');
+    return (saved === 'id' || saved === 'en') ? saved : 'en';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('pref_lang', lang);
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  const toggleLang = () => {
+    setLang(prev => (prev === 'en' ? 'id' : 'en'));
+  };
+
+  const t = (en: string, id: string) => (lang === 'en' ? en : id);
+
+  return (
+    <LanguageContext.Provider value={{ lang, setLang, toggleLang, t }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+};
+
+export const useLanguage = () => {
+  const context = useContext(LanguageContext);
+  if (!context) {
+    throw new Error('useLanguage must be used within a LanguageProvider');
+  }
+  return context;
+};
