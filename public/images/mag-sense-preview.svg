@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#0B1021" />
+      <stop offset="100%" stopColor="#151D36" />
+    </linearGradient>
+    <linearGradient id="purpleGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stopColor="#8B5CF6" />
+      <stop offset="100%" stopColor="#3B82F6" />
+    </linearGradient>
+    <linearGradient id="chartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stopColor="#8B5CF6" stop-opacity="0.4" />
+      <stop offset="100%" stopColor="#8B5CF6" stop-opacity="0.0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="450" fill="url(#bgGrad)" />
+
+  <!-- Top Navigation Bar of the Mock Dashboard -->
+  <rect x="30" y="25" width="740" height="45" rx="10" fill="#0E162C" stroke="#253252" stroke-width="1.5" />
+  <circle cx="55" cy="47.5" r="5" fill="#EF4444" />
+  <circle cx="72" cy="47.5" r="5" fill="#F59E0B" />
+  <circle cx="89" cy="47.5" r="5" fill="#10B981" />
+  <text x="115" y="52" fill="#E2E8F0" font-family="monospace" font-size="13" font-weight="bold">MAG-SENSE // TELEMETRY &amp; AUTOMATION ENGINE</text>
+  <rect x="640" y="35" width="115" height="24" rx="6" fill="#10B981" fill-opacity="0.15" stroke="#10B981" stroke-width="1" />
+  <text x="653" y="51" fill="#34D399" font-family="monospace" font-size="11" font-weight="bold">● LIVE STREAM</text>
+
+  <!-- Metric Tile 1: Temp -->
+  <rect x="30" y="85" width="230" height="110" rx="12" fill="#111A35" stroke="#233256" stroke-width="1.5" />
+  <text x="50" y="112" fill="#94A3B8" font-family="sans-serif" font-size="11" font-weight="600">CHAMBER TEMPERATURE</text>
+  <text x="50" y="155" fill="#F8FAFC" font-family="monospace" font-size="34" font-weight="bold">28.4°C</text>
+  <text x="50" y="178" fill="#10B981" font-family="sans-serif" font-size="11">● Optimal Range (28 - 32°C)</text>
+
+  <!-- Metric Tile 2: Humidity -->
+  <rect x="285" y="85" width="230" height="110" rx="12" fill="#111A35" stroke="#233256" stroke-width="1.5" />
+  <text x="305" y="112" fill="#94A3B8" font-family="sans-serif" font-size="11" font-weight="600">RELATIVE HUMIDITY</text>
+  <text x="305" y="155" fill="#38BDF8" font-family="monospace" font-size="34" font-weight="bold">72.6%</text>
+  <text x="305" y="178" fill="#38BDF8" font-family="sans-serif" font-size="11">● Mist Actuators Idle</text>
+
+  <!-- Metric Tile 3: Sync Status -->
+  <rect x="540" y="85" width="230" height="110" rx="12" fill="#111A35" stroke="#233256" stroke-width="1.5" />
+  <text x="560" y="112" fill="#94A3B8" font-family="sans-serif" font-size="11" font-weight="600">EDGE-CLOUD SYNC QUEUE</text>
+  <text x="560" y="155" fill="#C084FC" font-family="monospace" font-size="34" font-weight="bold">0 PENDING</text>
+  <text x="560" y="178" fill="#A78BFA" font-family="sans-serif" font-size="11">● SQLite Buffer Reconciled</text>
+
+  <!-- Telemetry Chart Graph -->
+  <rect x="30" y="215" width="740" height="205" rx="12" fill="#111A35" stroke="#233256" stroke-width="1.5" />
+  <text x="50" y="245" fill="#E2E8F0" font-family="sans-serif" font-size="14" font-weight="bold">Real-Time Microclimate Telemetry History</text>
+  <text x="550" y="245" fill="#94A3B8" font-family="monospace" font-size="11">MQTT Broker: Port 1883</text>
+
+  <!-- Grid lines -->
+  <line x1="50" y1="270" x2="750" y2="270" stroke="#1E2B4A" stroke-width="1" stroke-dasharray="4 4" />
+  <line x1="50" y1="315" x2="750" y2="315" stroke="#1E2B4A" stroke-width="1" stroke-dasharray="4 4" />
+  <line x1="50" y1="360" x2="750" y2="360" stroke="#1E2B4A" stroke-width="1" stroke-dasharray="4 4" />
+
+  <!-- Smooth Telemetry Wave Area & Line -->
+  <path d="M 50 350 Q 120 330, 180 340 T 310 290 T 450 300 T 580 270 T 750 280 L 750 380 L 50 380 Z" fill="url(#chartGrad)" />
+  <path d="M 50 350 Q 120 330, 180 340 T 310 290 T 450 300 T 580 270 T 750 280" stroke="url(#purpleGlow)" stroke-width="3.5" fill="none" stroke-linecap="round" />
+
+  <!-- Nodes on Chart -->
+  <circle cx="310" cy="290" r="5" fill="#C084FC" stroke="#0F172A" stroke-width="2" />
+  <circle cx="450" cy="300" r="5" fill="#38BDF8" stroke="#0F172A" stroke-width="2" />
+  <circle cx="580" cy="270" r="5" fill="#34D399" stroke="#0F172A" stroke-width="2" />
+  <circle cx="750" cy="280" r="5" fill="#818CF8" stroke="#0F172A" stroke-width="2" />
+</svg>
