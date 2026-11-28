@@ -17,12 +17,12 @@ export const SkillsSection: React.FC = () => {
 
   const getBadge = (level: ImplementationLevel) => {
     switch (level) {
+      case 'Certified Expertise':
+        return <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300">{t('Certified', 'Sertifikasi')}</span>;
       case 'Direct Implementation':
         return <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300">{t('Direct', 'Langsung')}</span>;
-      case 'Research Tested':
+      case 'Research Evaluated':
         return <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300">{t('Research', 'Riset')}</span>;
-      case 'Collaborative Integration':
-        return <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300">{t('Collab', 'Kolab')}</span>;
       case 'Development Tool':
         return <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300">{t('Tool', 'Alat')}</span>;
     }
@@ -30,12 +30,12 @@ export const SkillsSection: React.FC = () => {
 
   const getGradient = (level: ImplementationLevel) => {
     switch (level) {
+      case 'Certified Expertise':
+        return 'w-full bg-gradient-to-r from-cyan-500 to-blue-500 shadow-glow-cyan';
       case 'Direct Implementation':
         return 'w-full bg-gradient-to-r from-indigo-500 to-purple-500 shadow-glow';
-      case 'Research Tested':
+      case 'Research Evaluated':
         return 'w-full bg-gradient-to-r from-purple-500 to-pink-500 shadow-glow';
-      case 'Collaborative Integration':
-        return 'w-4/5 bg-gradient-to-r from-cyan-500 to-blue-500';
       case 'Development Tool':
         return 'w-full bg-gradient-to-r from-amber-500 to-indigo-500';
     }

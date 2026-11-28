@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Mail, MapPin, Quote, Copy, Check } from 'lucide-react';
-import { Github, Linkedin } from '../common/Icons';
+import { Github, Linkedin, Instagram } from '../common/Icons';
 import { useLanguage } from '../../context/LanguageContext';
 import { profileData } from '../../data/profile';
 import { ContactModal } from './ContactModal';
@@ -31,8 +31,8 @@ export const ContactSection: React.FC = () => {
               </h3>
               <p className="text-xs text-slate-400 font-light leading-relaxed">
                 {t(
-                  "I'm always open to discussing new software projects, IoT telemetry architectures, or research ideas.",
-                  'Saya terbuka untuk berdiskusi seputar proyek web, telemetri IoT, atau riset kolaboratif.'
+                  "I'm always open to discussing web platforms, enterprise networks, AI pipelines, or systems research.",
+                  'Saya terbuka untuk berdiskusi seputar platform web, jaringan enterprise, model AI, atau riset sistem.'
                 )}
               </p>
             </div>
@@ -76,10 +76,13 @@ export const ContactSection: React.FC = () => {
               </span>
 
               <div className="flex items-center gap-2">
-                <a href={profileData.socials.github} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-white/[0.04] text-slate-300 border border-white/[0.08] hover:text-white" title="GitHub">
+                <a href={profileData.socials.instagram} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-pink-500/10 text-pink-300 border border-pink-500/20 hover:text-white hover:bg-pink-500/20 transition-colors" title="Instagram">
+                  <Instagram className="w-4 h-4" />
+                </a>
+                <a href={profileData.socials.github} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-white/[0.04] text-slate-300 border border-white/[0.08] hover:text-white transition-colors" title="GitHub">
                   <Github className="w-4 h-4" />
                 </a>
-                <a href={profileData.socials.linkedin} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-white/[0.04] text-slate-300 border border-white/[0.08] hover:text-white" title="LinkedIn">
+                <a href={profileData.socials.linkedin} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-white/[0.04] text-slate-300 border border-white/[0.08] hover:text-white transition-colors" title="LinkedIn">
                   <Linkedin className="w-4 h-4" />
                 </a>
               </div>

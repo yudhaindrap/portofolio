@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Newspaper } from 'lucide-react';
 import { Github } from '../common/Icons';
 import { useLanguage } from '../../context/LanguageContext';
 import { projectsData } from '../../data/projects';
@@ -16,13 +16,16 @@ export const ProjectsSection: React.FC = () => {
         
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
           <span className="px-3.5 py-1 rounded-full text-xs font-mono font-medium tracking-wider text-purple-300 bg-purple-500/10 border border-purple-500/20 uppercase">
-            {t('FEATURED PROJECTS', 'PROYEK UNGGULAN')}
+            {t('FEATURED PROJECTS & MEDIA', 'PROYEK UNGGULAN & MEDIA')}
           </span>
           <h2 className="text-3xl font-extrabold text-white tracking-tight">
-            {t('Some of My Recent Work', 'Karya & Proyek Terpilih')}
+            {t('Engineered Systems & Community Impact', 'Sistem Rekayasa & Dampak Nyata')}
           </h2>
           <p className="text-xs sm:text-sm text-slate-400 font-light">
-            {t('Bridging software, real-time telemetry, and edge-cloud systems.', 'Menjembatani perangkat lunak, telemetri real-time, dan edge-cloud.')}
+            {t(
+              'Production web platforms, intelligent prediction services, and public systems featured in verified media.',
+              'Platform web produksi, layanan prediksi cerdas, dan sistem informasi yang diliput media pers terverifikasi.'
+            )}
           </p>
         </div>
 
@@ -33,10 +36,16 @@ export const ProjectsSection: React.FC = () => {
               className="rounded-2xl bg-[#0D1220]/90 border border-white/[0.08] hover:border-purple-500/40 overflow-hidden flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1 text-left"
             >
               <div className="relative h-44 w-full bg-[#141B2D] overflow-hidden border-b border-white/[0.06]">
-                <div className="absolute top-3 left-3 z-10">
-                  <span className="px-2 py-0.5 rounded-lg bg-black/60 text-xs font-mono font-bold text-white border border-white/[0.1]">
+                <div className="absolute top-3 left-3 z-10 flex items-center gap-2">
+                  <span className="px-2 py-0.5 rounded-lg bg-black/70 text-xs font-mono font-bold text-white border border-white/[0.1]">
                     {project.number}
                   </span>
+                  {project.pressUrl && (
+                    <span className="px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-500/30 text-amber-300 text-[10px] font-mono font-semibold flex items-center gap-1 backdrop-blur-md">
+                      <Newspaper className="w-2.5 h-2.5" />
+                      <span>{project.pressSource || 'Media'}</span>
+                    </span>
+                  )}
                 </div>
                 {project.image && (
                   <img
@@ -74,7 +83,18 @@ export const ProjectsSection: React.FC = () => {
                       <span>{t('View Project', 'Lihat Proyek')}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2">
+                      {project.pressUrl && (
+                        <a
+                          href={project.pressUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={`Press: ${project.pressSource}`}
+                          className="p-1 rounded text-amber-400 hover:text-amber-300"
+                        >
+                          <Newspaper className="w-3.5 h-3.5" />
+                        </a>
+                      )}
                       {project.githubUrl && (
                         <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="p-1 rounded text-slate-400 hover:text-white">
                           <Github className="w-3.5 h-3.5" />

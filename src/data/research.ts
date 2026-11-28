@@ -1,6 +1,7 @@
 export interface ResearchItem {
   id: string;
   title: string;
+  venue: string;
   status: { en: string; id: string };
   category: string;
   topics: string[];
@@ -14,59 +15,60 @@ export interface ResearchItem {
 }
 
 export const featuredResearch: ResearchItem = {
-  id: "edge-web-monitoring",
-  title: "Design of an Edge-Web Real-Time Monitoring Architecture for Black Soldier Fly Maggot Cultivation Using MQTT, WebSocket, WebRTC, and Offline Synchronization",
+  id: "ieee-dependency-ordered-sync",
+  title: "Dependency-Ordered Idempotent Synchronization for Offline-First Edge-Cloud IoT: A Local Emulation Study with Black Soldier Fly Monitoring Data",
+  venue: "IEEE (Institute of Electrical and Electronics Engineers)",
   status: {
-    en: "Research in Progress",
-    id: "Riset Sedang Berjalan"
+    en: "Forthcoming / Accepted to Appear in IEEE",
+    id: "Segera Terbit / Diterima di Jurnal IEEE"
   },
-  category: "Edge Computing & Distributed Systems Architecture",
+  category: "Distributed Systems & Offline-First Database Synchronization",
   topics: [
-    "Edge-Cloud Architecture",
-    "IoT Telemetry",
-    "Real-Time Monitoring",
-    "MQTT Protocol",
-    "WebSocket Streams",
-    "WebRTC Video",
-    "Offline Synchronization",
-    "Data Reliability & UPSERT"
+    "IEEE Publication",
+    "Offline-First Architecture",
+    "Dependency-Ordered Sync",
+    "Idempotent UPSERT",
+    "Local Emulation Study",
+    "Network Partition Resilience",
+    "SQLite Transactional Buffer",
+    "Black Soldier Fly Telemetry"
   ],
   abstract: {
-    en: "This research investigates a resilient software and telecommunications architecture for real-time environmental monitoring in smart agriculture. By combining localized edge processing (SQLite + local MQTT) with cloud synchronization (PostgreSQL), the architecture maintains full monitoring fidelity and operational continuity even during prolonged rural connectivity blackouts.",
-    id: "Riset ini mengkaji arsitektur perangkat lunak dan telekomunikasi tangguh untuk pemantauan lingkungan real-time pada pertanian cerdas. Menggabungkan komputasi edge lokal (SQLite + MQTT lokal) dengan sinkronisasi cloud (PostgreSQL), arsitektur ini mempertahankan kontinuitas operasional dan kelengkapan data saat pemadaman jaringan."
+    en: "This research presents a formal software engineering architecture and protocol for dependency-ordered idempotent synchronization in offline-first edge-cloud systems. Evaluated via a rigorous local emulation study with real-world Black Soldier Fly (Hermetia illucens) microclimate telemetry, the proposed mechanism uses SQLite transactional buffers on the edge node and ordered idempotent UPSERT workers towards cloud PostgreSQL, guaranteeing 100% data completeness with zero foreign-key violations during intermittent network blackouts.",
+    id: "Penelitian ini menyajikan arsitektur dan protokol rekayasa perangkat lunak untuk sinkronisasi idempoten berurutan (dependency-ordered idempotent synchronization) pada sistem edge-cloud offline-first. Dievaluasi melalui studi emulasi lokal yang ketat dengan data telemetri mikroklimat budidaya Black Soldier Fly (maggot BSF) riil di lapangan, mekanisme ini memanfaatkan antrean transaksi SQLite pada node edge dan pekerja UPSERT idempoten ke cloud PostgreSQL, menjamin kelengkapan data 100% tanpa pelanggaran integritas foreign-key saat terjadi pemadaman jaringan berkepanjangan."
   },
   objectives: {
     en: [
-      "Design an edge-to-web telemetry bridge minimizing latency for microclimate sensor readings.",
-      "Formulate a zero-loss offline synchronization mechanism using local SQLite transactional queues.",
-      "Achieve idempotent UPSERT data reconciliation in cloud PostgreSQL to guarantee referential integrity."
+      "Formulate a dependency-ordered queuing algorithm that respects entity-relationship constraints during offline batch buffering.",
+      "Implement idempotent PostgreSQL reconciliation using ON CONFLICT DO UPDATE to eliminate duplicate telemetry anomalies.",
+      "Conduct a local network partition emulation study benchmarking recovery latency, packet completeness, and CPU/memory overhead under realistic drop rates."
     ],
     id: [
-      "Merancang jembatan telemetri edge-ke-web yang meminimalkan latensi pembacaan sensor mikroklimat.",
-      "Merumuskan mekanisme sinkronisasi offline tanpa kehilangan data menggunakan antrean transaksi SQLite lokal.",
-      "Mencapai rekonsiliasi data UPSERT yang idempoten pada PostgreSQL cloud untuk menjamin integritas relasional."
+      "Merumuskan algoritma antrean terurut dependensi yang mematuhi batasan relasi entitas basis data selama penampungan offline.",
+      "Mengimplementasikan rekonsiliasi PostgreSQL idempoten dengan klausa ON CONFLICT DO UPDATE untuk mengeliminasi anomali duplikasi data.",
+      "Melakukan studi emulasi partisi jaringan lokal untuk mengukur latensi pemulihan, kelengkapan paket data, dan beban CPU/RAM pada tingkat gangguan jaringan yang realistis."
     ]
   },
   technicalApproach: [
     {
-      protocol: "MQTT Telemetry",
+      protocol: "Offline-First Local SQLite Queue",
       description: {
-        en: "Lightweight pub/sub messaging for high-frequency sensor readings between ESP32 microcontrollers and the local edge broker.",
-        id: "Protokol pub/sub ringan untuk pembacaan sensor frekuensi tinggi antara mikrokontroler ESP32 dan broker edge lokal."
+        en: "Persistent ACID-compliant transactional buffers on the edge worker store metrics, logs, and actuator states sequentially when WAN connectivity drops.",
+        id: "Penyimpanan buffer transaksional ACID lokal pada node edge menampung data metrik, log, dan status sistem secara berurutan saat koneksi internet terputus."
       }
     },
     {
-      protocol: "WebSocket / Socket.IO",
+      protocol: "Dependency-Ordered Serialization",
       description: {
-        en: "Bi-directional real-time socket events streaming telemetry updates to client dashboards and broadcasting actuator status changes.",
-        id: "Event soket real-time dua arah yang mengalirkan pembaruan telemetri ke dashboard klien dan menyiarkan perubahan status aktuator."
+        en: "Reconciliation packets are serialized following strict foreign-key dependencies (box -> metrics -> alarms) to eliminate orphan rows upon network restoration.",
+        id: "Paket rekonsiliasi diserialisasi mengikuti hierarki dependensi kunci relasional untuk mencegah eror orphan rows saat koneksi pulih."
       }
     },
     {
-      protocol: "Offline Buffer & UPSERT",
+      protocol: "Idempotent UPSERT Reconciliation",
       description: {
-        en: "Edge-side SQLite persistence layer buffering readings during outages, syncing via batch retry workers with PostgreSQL ON CONFLICT DO UPDATE.",
-        id: "Lapisan persistensi SQLite lokal yang menampung data saat jaringan terputus, menyinkronkan via pekerja batch retry dengan PostgreSQL UPSERT."
+        en: "Cloud PostgreSQL ingestion applies deterministic idempotency tokens, ensuring replay workers can re-transmit without duplicating records or corrupting aggregate metrics.",
+        id: "Proses penulisan pada PostgreSQL cloud menerapkan token idempoten deterministik, memastikan worker dapat mengulang transmisi tanpa menduplikasi baris data."
       }
     }
   ],
@@ -83,3 +85,4 @@ export const featuredResearch: ResearchItem = {
     ]
   }
 };
+

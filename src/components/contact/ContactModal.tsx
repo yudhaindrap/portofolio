@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Send, Mail, Check } from 'lucide-react';
+import { Instagram } from '../common/Icons';
 import { useLanguage } from '../../context/LanguageContext';
 import { profileData } from '../../data/profile';
 
@@ -119,6 +120,18 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               <span>{t('Open Email Client', 'Buka Email Client')}</span>
               <Send className="w-3.5 h-3.5" />
             </button>
+          </div>
+
+          <div className="pt-3 border-t border-white/[0.06] text-center">
+            <a
+              href={profileData.socials.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-slate-400 hover:text-pink-300 transition-colors text-xs font-mono"
+            >
+              <Instagram className="w-3.5 h-3.5 text-pink-400" />
+              <span>{t('Or reach out via Instagram DM', 'Atau hubungi lewat DM Instagram')}</span>
+            </a>
           </div>
         </form>
       </div>

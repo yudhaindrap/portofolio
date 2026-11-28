@@ -1,5 +1,6 @@
 import React from 'react';
-import { X, GraduationCap, Cpu, Layers, CheckCircle2 } from 'lucide-react';
+import { X, Layers, CheckCircle2 } from 'lucide-react';
+import { Github, Linkedin, Instagram } from '../common/Icons';
 import { useLanguage } from '../../context/LanguageContext';
 import { profileData } from '../../data/profile';
 
@@ -26,15 +27,16 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
           <X className="w-5 h-5" />
         </button>
 
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 rounded-xl bg-purple-600/20 border border-purple-500/30 flex items-center justify-center text-purple-400">
-            <GraduationCap className="w-6 h-6" />
+        <div className="flex items-center gap-4 mb-6">
+          <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-purple-500/40 shrink-0 shadow-glow">
+            <img src="/images/yudha-profile.jpg" alt={profileData.name} className="w-full h-full object-cover" />
           </div>
           <div>
             <span className="text-xs font-mono text-purple-400 uppercase tracking-wider">
               {t('Academic Profile', 'Profil Akademik')}
             </span>
             <h3 className="text-xl font-bold text-white">{profileData.name}</h3>
+            <p className="text-xs text-cyan-300 font-mono">UNDIP Computer Engineering (2023)</p>
           </div>
         </div>
 
@@ -51,14 +53,14 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
           <div className="space-y-3">
             <h4 className="text-sm font-semibold text-white uppercase tracking-wider font-mono flex items-center gap-2">
               <Layers className="w-4 h-4 text-purple-400" />
-              <span>{t('Core Focus Areas', 'Fokus Bidang Utama')}</span>
+              <span>{t('Core Focus Areas & Certifications', 'Fokus Bidang Utama & Sertifikasi')}</span>
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               {[
                 t('Software Engineering & Full-Stack Web', 'Software Engineering & Web Full-Stack'),
-                t('IoT Telemetry & MQTT Integration', 'Telemetri IoT & Integrasi MQTT'),
-                t('Edge-Cloud Resilient Synchronization', 'Sinkronisasi Tangguh Edge-Cloud'),
-                t('Database Systems (Postgres & SQLite)', 'Sistem Basis Data (PostgreSQL & SQLite)'),
+                t('Cisco CCNA (Switching, Routing, WLAN)', 'Cisco CCNA (Switching, Routing, WLAN)'),
+                t('Huawei HCIA-AI (Machine Learning)', 'Huawei HCIA-AI (Machine Learning)'),
+                t('Database Systems & Idempotent Sync', 'Sistem Basis Data & Sinkronisasi Idempoten'),
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-2 p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.05]">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
@@ -68,17 +70,35 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
             </div>
           </div>
 
-          <div className="space-y-2">
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider font-mono flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-purple-400" />
-              <span>{t('Development Philosophy', 'Filosofi Rekayasa')}</span>
-            </h4>
-            <p className="text-slate-400 text-xs sm:text-sm">
-              {t(
-                'Focusing on reliable software architectures that connect the physical and digital domains. Through academic research and practical project builds, every layer from sensor telemetry to frontend state is engineered for resilience, data completeness, and usability.',
-                'Berfokus pada arsitektur perangkat lunak yang andal untuk menghubungkan domain fisik dan digital. Dari telemetri sensor hingga state frontend, setiap lapisan dirancang untuk ketangguhan, kelengkapan data, dan kemudahan penggunaan.'
-              )}
-            </p>
+          {/* Social Links including Instagram */}
+          <div className="pt-2 flex flex-wrap items-center gap-3">
+            <a
+              href={profileData.socials.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gradient-to-r from-pink-500/10 to-purple-500/10 border border-pink-500/30 text-pink-300 text-xs font-mono hover:bg-pink-500/20 transition-colors"
+            >
+              <Instagram className="w-4 h-4 text-pink-400" />
+              <span>Instagram</span>
+            </a>
+            <a
+              href={profileData.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 text-xs font-mono hover:bg-white/[0.08] transition-colors"
+            >
+              <Github className="w-4 h-4 text-white" />
+              <span>GitHub</span>
+            </a>
+            <a
+              href={profileData.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 text-xs font-mono hover:bg-white/[0.08] transition-colors"
+            >
+              <Linkedin className="w-4 h-4 text-cyan-400" />
+              <span>LinkedIn</span>
+            </a>
           </div>
         </div>
 

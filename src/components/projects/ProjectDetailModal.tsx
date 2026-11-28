@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, ExternalLink, CheckCircle2, AlertCircle, Wrench, Info } from 'lucide-react';
+import { X, ExternalLink, CheckCircle2, AlertCircle, Wrench, Info, Newspaper } from 'lucide-react';
 import { Github } from '../common/Icons';
 import { useLanguage } from '../../context/LanguageContext';
 import type { ProjectItem } from '../../data/projectTypes';
@@ -91,7 +91,14 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
         </div>
 
         <div className="mt-5 pt-3 border-t border-white/[0.08] flex items-center justify-between">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {project.pressUrl && (
+              <a href={project.pressUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-semibold">
+                <Newspaper className="w-3.5 h-3.5" />
+                <span>{project.pressSource || t('Media Press', 'Liputan Media')}</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            )}
             {project.liveUrl && (
               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold">
                 <span>{t('Live App', 'Aplikasi Aktif')}</span>

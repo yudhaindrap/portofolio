@@ -4,16 +4,19 @@ import { Navbar } from './components/layout/Navbar';
 import { HeroSection } from './components/hero/HeroSection';
 import { AboutSection } from './components/about/AboutSection';
 import { SkillsSection } from './components/skills/SkillsSection';
+import { CertificationsSection } from './components/certifications/CertificationsSection';
 import { ProjectsSection } from './components/projects/ProjectsSection';
 import { ResearchSection } from './components/research/ResearchSection';
 import { ContactSection } from './components/contact/ContactSection';
 import { Footer } from './components/layout/Footer';
+import { InteractiveBackground } from './components/common/InteractiveBackground';
+import { ScrollProgressBar } from './components/common/ScrollProgressBar';
 
 const AppContent: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('hero');
 
   useEffect(() => {
-    const sectionIds = ['hero', 'about', 'skills', 'projects', 'research', 'contact'];
+    const sectionIds = ['hero', 'about', 'skills', 'certifications', 'projects', 'research', 'contact'];
     
     const handleScroll = () => {
       const windowHeight = window.innerHeight;
@@ -36,13 +39,16 @@ const AppContent: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#080B14] text-slate-100 flex flex-col font-sans selection:bg-purple-600 selection:text-white relative">
+    <div className="min-h-screen bg-[#070A12] text-slate-100 flex flex-col font-sans selection:bg-purple-600 selection:text-white relative">
+      <ScrollProgressBar />
+      <InteractiveBackground />
       <Navbar activeSection={activeSection} />
       
-      <main className="flex-grow">
+      <main className="flex-grow relative z-10">
         <HeroSection />
         <AboutSection />
         <SkillsSection />
+        <CertificationsSection />
         <ProjectsSection />
         <ResearchSection />
         <ContactSection />

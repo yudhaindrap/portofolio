@@ -21,6 +21,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
     { id: 'hero', label: t('Home', 'Beranda') },
     { id: 'about', label: t('About', 'Tentang') },
     { id: 'skills', label: t('Skills', 'Keahlian') },
+    { id: 'certifications', label: t('Certifications', 'Sertifikasi') },
     { id: 'projects', label: t('Projects', 'Proyek') },
     { id: 'research', label: t('Research', 'Riset') },
     { id: 'contact', label: t('Contact', 'Kontak') },

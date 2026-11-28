@@ -62,8 +62,11 @@ export const desaGosonoProject: ProjectItem = {
   ],
   githubUrl: "https://github.com/Desa-Gosono/webdesa",
   liveUrl: "https://desagosonoboyolali.com",
-  image: "/images/desa-gosono-preview.webp",
+  pressUrl: "https://jatengku.com/?p=24857",
+  pressSource: "Jatengku.com",
+  image: "/images/desa-gosono-penyerahan.jpg",
   stats: [
+    { label: { en: "Media Press", id: "Liputan Media" }, value: "Jatengku.com" },
     { label: { en: "Community Impact", id: "Dampak Desa" }, value: "Public Portal" },
     { label: { en: "Platform", id: "Platform" }, value: "TypeScript + Supabase" },
     { label: { en: "Context", id: "Konteks" }, value: "KKN UNDIP" }

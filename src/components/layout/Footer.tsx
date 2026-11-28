@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-slate-400">
-            {['hero', 'about', 'skills', 'projects', 'research', 'contact'].map((id) => (
+            {['hero', 'about', 'skills', 'certifications', 'projects', 'research', 'contact'].map((id) => (
               <button
                 key={id}
                 onClick={() => scrollTo(id)}

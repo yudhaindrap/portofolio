@@ -8,6 +8,7 @@ export interface ProfileData {
   positioning: string;
   tagline: string;
   secondaryTagline: string;
+  roles: string[];
   bio: {
     en: string;
     id: string;
@@ -19,6 +20,7 @@ export interface ProfileData {
   socials: {
     github: string;
     linkedin: string;
+    instagram: string;
     email: string;
     location: string;
   };
@@ -37,28 +39,35 @@ export const profileData: ProfileData = {
   faculty: "Fakultas Teknik",
   major: "Computer Engineering (Teknik Komputer)",
   enrollmentYear: 2023,
-  positioning: "Computer Engineering Student | Software Engineering | Web Development | IoT & Edge-Cloud Computing",
-  tagline: "Building intelligent digital systems that connect software, devices, and data.",
-  secondaryTagline: "Engineering Digital Experiences. Connecting the Physical and Digital World.",
+  positioning: "Computer Engineering Student | Software Engineering | Network Infrastructure (Cisco CCNA) | Artificial Intelligence (Huawei HCIA-AI) | Full-Stack Web",
+  tagline: "Building high-performance web platforms, intelligent AI models, and resilient network infrastructures.",
+  secondaryTagline: "Engineering Robust Digital Solutions. Bridging Software, Networks, and Artificial Intelligence.",
+  roles: [
+    "Full-Stack Software Engineer",
+    "Cisco Certified Network Specialist (CCNA)",
+    "Huawei Certified AI Associate (HCIA-AI)",
+    "IEEE Distributed Systems Researcher"
+  ],
   bio: {
-    en: "I am a Computer Engineering student at Universitas Diponegoro with an active focus on software engineering, web development, Internet of Things, and connected intelligent systems.",
-    id: "Saya mahasiswa Teknik Komputer di Universitas Diponegoro yang berfokus pada software engineering, pengembangan web, Internet of Things, dan sistem cerdas terhubung."
+    en: "I am a Computer Engineering student at Universitas Diponegoro specializing in full-stack software engineering, enterprise network infrastructure (Cisco CCNA certified), machine learning pipelines (Huawei HCIA-AI certified), and resilient distributed synchronization architectures.",
+    id: "Saya mahasiswa Teknik Komputer di Universitas Diponegoro yang berfokus pada software engineering full-stack, infrastruktur jaringan enterprise (bersertifikasi Cisco CCNA), pipeline machine learning (bersertifikasi Huawei HCIA-AI), serta arsitektur sinkronisasi sistem terdistribusi."
   },
   narrative: {
     en: [
-      "My technical interests focus on building digital systems that integrate frontend applications, backend services, databases, real-time communication, and connected devices.",
-      "Through academic projects and research activities, I have gained hands-on experience working with full-stack web applications, REST API integration, database management, IoT communication protocols (MQTT, WebSockets), and Edge-Cloud synchronization architectures.",
-      "I am passionate about creating practical technology solutions that bridge the physical and digital worlds through reliable, scalable, and resilient software architectures."
+      "My engineering focus centers on building reliable full-stack applications, enterprise network topologies, machine learning prediction models, and fault-tolerant data synchronization pipelines.",
+      "Through real-world community deployments and academic research, I architected the official digital portal & GIS system for Desa Gosono (featured in Jatengku media), developed the web monitoring and AI analytics platform for Mag-Sense (featured in Sangwarta media), and authored an IEEE paper on dependency-ordered idempotent synchronization.",
+      "Holding industry certifications in Cisco CCNA (Switching, Routing & Wireless) and Huawei HCIA-AI, I strive to design dependable, high-integrity digital architectures that solve genuine challenges."
     ],
     id: [
-      "Minat teknis saya berfokus pada pembangunan sistem digital yang mengintegrasikan aplikasi frontend, layanan backend, basis data, komunikasi real-time, dan perangkat terhubung.",
-      "Melalui berbagai proyek akademik dan riset, saya memiliki pengalaman langsung dalam pengembangan aplikasi web full-stack, integrasi REST API, manajemen basis data, protokol komunikasi IoT (MQTT, WebSocket), serta arsitektur sinkronisasi Edge-Cloud.",
-      "Saya berdedikasi membangun solusi teknologi aplikatif yang menjembatani dunia fisik dan digital melalui arsitektur perangkat lunak yang andal, scalable, dan tangguh."
+      "Fokus rekayasa saya berpusat pada pembangunan aplikasi full-stack yang andal, topologi jaringan enterprise, model prediksi machine learning, serta pipeline sinkronisasi data yang tahan kegagalan jaringan.",
+      "Melalui implementasi riil di masyarakat dan penelitian akademik, saya merancang portal digital resmi dan sistem GIS Desa Gosono (diliput media Jatengku), mengembangkan platform web monitoring dan analitik AI Mag-Sense (diliput media Sangwarta), serta menulis publikasi ilmiah IEEE tentang sinkronisasi data idempoten berurutan.",
+      "Dengan sertifikasi resmi Cisco CCNA (Switching, Routing & Wireless) dan Huawei HCIA-AI, saya berdedikasi membangun arsitektur digital berintegritas tinggi untuk menyelesaikan tantangan nyata."
     ]
   },
   socials: {
     github: "https://github.com/yudhaindrap",
     linkedin: "https://linkedin.com/in/yudha-indra-praja",
+    instagram: "https://www.instagram.com/yudhaindraap/",
     email: "yudhaindrapraja@gmail.com",
     location: "Semarang, Indonesia"
   },
@@ -70,22 +79,23 @@ export const profileData: ProfileData = {
       icon: "calendar"
     },
     {
-      label: { en: "Featured Systems", id: "Sistem Unggulan" },
-      value: "3+",
-      sublabel: { en: "Architected & Deployed", id: "Dikembangkan & Diuji" },
-      icon: "code"
+      label: { en: "Industry Certifications", id: "Sertifikasi Industri" },
+      value: "3",
+      sublabel: { en: "Cisco CCNA, Huawei AI, Cisco ITE", id: "Cisco CCNA, Huawei AI, Cisco ITE" },
+      icon: "shield"
     },
     {
-      label: { en: "Sync Benchmark Replays", id: "Replay Tolok Ukur" },
-      value: "150+",
-      sublabel: { en: "Telemetry Audit Runs", id: "Iterasi Uji Telemetri" },
+      label: { en: "IEEE Publication", id: "Publikasi IEEE" },
+      value: "1",
+      sublabel: { en: "Forthcoming / In Press", id: "Segera Terbit di IEEE" },
       icon: "cpu"
     },
     {
-      label: { en: "Audit Completeness", id: "Kelengkapan Data" },
-      value: "100%",
-      sublabel: { en: "Zero Duplicate Records", id: "Tanpa Duplikasi / Anomali" },
-      icon: "shield"
+      label: { en: "Media Covered Work", id: "Liputan Media Pers" },
+      value: "2",
+      sublabel: { en: "Jatengku & Sangwarta Press", id: "Pers Jatengku & Sangwarta" },
+      icon: "code"
     }
   ]
 };
+

@@ -40,8 +40,8 @@ export const AboutSection: React.FC = () => {
           <div className="lg:col-span-6 space-y-6 text-left">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
               {t(
-                'Passionate about connecting software, devices, and data',
-                'Berdedikasi menghubungkan perangkat lunak, perangkat keras, dan data'
+                'Engineering robust web platforms, intelligent networks, and distributed systems',
+                'Membangun platform web tangguh, jaringan cerdas, dan sistem terdistribusi'
               )}
             </h2>
 
