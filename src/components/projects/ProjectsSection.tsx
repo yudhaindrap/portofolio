@@ -40,14 +40,14 @@ export const ProjectsSection: React.FC = () => {
                   <span className="px-2 py-0.5 rounded-lg bg-black/70 text-xs font-mono font-bold text-white border border-white/[0.1]">
                     {project.number}
                   </span>
-                  {project.pressUrl && (
+                  {Boolean(project.pressUrl) && (
                     <span className="px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-500/30 text-amber-300 text-[10px] font-mono font-semibold flex items-center gap-1 backdrop-blur-md">
                       <Newspaper className="w-2.5 h-2.5" />
-                      <span>{project.pressSource || 'Media'}</span>
+                      <span>{project.pressSource ? project.pressSource : 'Media'}</span>
                     </span>
                   )}
                 </div>
-                {project.image && (
+                {Boolean(project.image) && (
                   <img
                     src={project.image}
                     alt={project.title}
@@ -84,23 +84,23 @@ export const ProjectsSection: React.FC = () => {
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
                     <div className="flex items-center gap-2">
-                      {project.pressUrl && (
+                      {Boolean(project.pressUrl) && (
                         <a
                           href={project.pressUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          title={`Press: ${project.pressSource}`}
+                          title={'Press: ' + (project.pressSource || 'Media')}
                           className="p-1 rounded text-amber-400 hover:text-amber-300"
                         >
                           <Newspaper className="w-3.5 h-3.5" />
                         </a>
                       )}
-                      {project.githubUrl && (
+                      {Boolean(project.githubUrl) && (
                         <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="p-1 rounded text-slate-400 hover:text-white">
                           <Github className="w-3.5 h-3.5" />
                         </a>
                       )}
-                      {project.liveUrl && (
+                      {Boolean(project.liveUrl) && (
                         <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="p-1 rounded text-slate-400 hover:text-white">
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
