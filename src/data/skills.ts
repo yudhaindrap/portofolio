@@ -66,32 +66,32 @@ export const skillCategories: SkillCategory[] = [
     ]
   },
   {
-    id: "distributed-db",
-    title: { en: "Databases & Distributed Systems", id: "Basis Data & Sistem Terdistribusi" },
+    id: 'distributed-db',
+    title: { en: 'Databases & Distributed Systems', id: 'Basis Data & Sistem Terdistribusi' },
     description: {
-      en: "Relational persistence, offline transactional queues, and idempotent cloud synchronization (IEEE Research).",
-      id: "Persistensi relasional, antrean transaksi offline, dan sinkronisasi cloud idempoten (Riset IEEE)."
+      en: 'Relational persistence, offline transactional queues, and idempotent cloud synchronization (IEEE Research).',
+      id: 'Persistensi relasional, antrean transaksi offline, dan sinkronisasi cloud idempoten (Riset IEEE).'
     },
     skills: [
-      { name: "PostgreSQL", level: "Direct Implementation", highlight: "Relational schemas, foreign-keys, ON CONFLICT", projectContext: ["Mag-Sense", "IEEE Research"] },
-      { name: "SQLite Buffer Database", level: "Research Evaluated", highlight: "ACID local persistence for intermittent connectivity", projectContext: ["IEEE Research", "Mag-Sense"] },
-      { name: "Idempotent UPSERT Sync", level: "Research Evaluated", highlight: "Zero-duplicate replay reconciliation protocol", projectContext: ["IEEE Publication"] },
-      { name: "Dependency-Ordered Queuing", level: "Research Evaluated", highlight: "Integrity-preserving transactional sync queues", projectContext: ["IEEE Publication"] },
-      { name: "Supabase Cloud Database", level: "Direct Implementation", highlight: "Managed cloud Postgres, auth & public APIs", projectContext: ["Desa Gosono Portal"] }
+      { name: 'PostgreSQL', level: 'Direct Implementation', highlight: 'Relational schemas, foreign-keys, ON CONFLICT', projectContext: ['Mag-Sense', 'IEEE Research'] },
+      { name: 'SQLite Buffer Database', level: 'Research Evaluated', highlight: 'ACID local persistence for intermittent connectivity', projectContext: ['IEEE Research', 'Mag-Sense'] },
+      { name: 'Idempotent UPSERT Sync', level: 'Research Evaluated', highlight: 'Zero-duplicate replay reconciliation protocol', projectContext: ['IEEE Publication'] },
+      { name: 'Dependency-Ordered Queuing', level: 'Research Evaluated', highlight: 'Integrity-preserving transactional sync queues', projectContext: ['IEEE Publication'] },
+      { name: 'Supabase Cloud Database', level: 'Direct Implementation', highlight: 'Managed cloud Postgres, auth & public APIs', projectContext: ['Desa Gosono Portal'] }
     ]
   },
   {
-    id: "devops-tools",
-    title: { en: "Engineering Tools & DevOps", id: "Peralatan Rekayasa & DevOps" },
+    id: 'devops-tools',
+    title: { en: 'Engineering Tools & DevOps', id: 'Peralatan Rekayasa & DevOps' },
     description: {
-      en: "Version control, containerized environments, API testing, and continuous workflows.",
-      id: "Kontrol versi, lingkungan terkontainerisasi, pengujian API, dan workflow berkelanjutan."
+      en: 'Version control, containerized environments, API testing, and continuous workflows.',
+      id: 'Kontrol versi, lingkungan terkontainerisasi, pengujian API, dan workflow berkelanjutan.'
     },
     skills: [
-      { name: "Git & GitHub", level: "Development Tool", highlight: "Branching workflows, atomic commits, releases", projectContext: ["All Repositories"] },
-      { name: "Docker", level: "Development Tool", highlight: "Containerized development & service testing", projectContext: ["Mag-Sense Services"] },
-      { name: "Postman & REST Client", level: "Development Tool", highlight: "API endpoint validation & regression tests", projectContext: ["Backend Services"] },
-      { name: "Linux / Bash Shell", level: "Development Tool", highlight: "System administration & automation scripting", projectContext: ["Infrastructure & Deployments"] }
+      { name: 'Git & GitHub', level: 'Development Tool', highlight: 'Branching workflows, atomic commits, releases', projectContext: ['All Repositories'] },
+      { name: 'Docker', level: 'Development Tool', highlight: 'Containerized development & service testing', projectContext: ['Mag-Sense Services'] },
+      { name: 'Postman & REST Client', level: 'Development Tool', highlight: 'API endpoint validation & regression tests', projectContext: ['Backend Services'] },
+      { name: 'Linux / Bash Shell', level: 'Development Tool', highlight: 'System administration & automation scripting', projectContext: ['Infrastructure & Deployments'] }
     ]
   }
 ];
