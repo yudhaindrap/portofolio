@@ -44,9 +44,9 @@ export const profileData: ProfileData = {
   secondaryTagline: "Engineering Robust Digital Solutions. Bridging Software, Networks, and Artificial Intelligence.",
   roles: [
     "Full-Stack Software Engineer",
-    "Cisco Certified Network Specialist (CCNA)",
-    "Huawei Certified AI Associate (HCIA-AI)",
-    "IEEE Distributed Systems Researcher"
+    "AI & Machine Learning Engineer",
+    "Enterprise Network Engineer",
+    "Distributed Systems Builder"
   ],
   bio: {
     en: "I am a Computer Engineering student at Universitas Diponegoro specializing in full-stack software engineering, enterprise network infrastructure (Cisco CCNA certified), machine learning pipelines (Huawei HCIA-AI certified), and resilient distributed synchronization architectures.",

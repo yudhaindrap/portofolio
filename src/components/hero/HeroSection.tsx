@@ -11,9 +11,9 @@ export const HeroSection: React.FC = () => {
 
   const roles = [
     'Full-Stack Software Engineer',
-    'Cisco Certified Network Specialist (CCNA)',
-    'Huawei Certified AI Associate (HCIA-AI)',
-    'IEEE Distributed Systems Researcher'
+    'AI & Machine Learning Engineer',
+    'Enterprise Network Engineer',
+    'Distributed Systems Builder'
   ];
 
   useEffect(() => {
