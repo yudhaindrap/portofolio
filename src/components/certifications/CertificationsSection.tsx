@@ -22,7 +22,7 @@ export const CertificationsSection: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             {t('Industry Certifications & Competencies', 'Sertifikasi Industri & Kompetensi')}
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base max-w-2xl font-light">
+          <p className="text-slate-400 text-sm sm:text-base max-w-2xl font-light text-justify">
             {t(
               'Officially accredited professional certifications in enterprise network switching/routing, artificial intelligence architectures, and hardware systems.',
               'Sertifikasi profesional terakreditasi resmi dalam infrastruktur jaringan enterprise, arsitektur kecerdasan buatan, serta pemeliharaan hardware sistem.'

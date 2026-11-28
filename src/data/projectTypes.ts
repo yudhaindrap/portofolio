@@ -17,7 +17,7 @@ export interface ProjectItem {
   liveUrl?: string;
   pressUrl?: string;
   pressSource?: string;
-  image: string;
+  image?: string;
   stats?: { label: { en: string; id: string }; value: string }[];
   architecturalNote: { en: string; id: string };
 }

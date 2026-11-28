@@ -74,7 +74,7 @@ export const CertificationCard: React.FC<Props> = ({ cert }) => {
           </div>
         )}
 
-        <p className="text-xs text-slate-300 leading-relaxed font-light mb-4">
+        <p className="text-xs text-slate-300 leading-relaxed font-light mb-4 text-justify">
           {t(cert.description.en, cert.description.id)}
         </p>
 

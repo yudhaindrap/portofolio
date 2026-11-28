@@ -45,7 +45,7 @@ export const AboutSection: React.FC = () => {
               )}
             </h2>
 
-            <div className="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed font-light">
+            <div className="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed font-light text-justify">
               <p>
                 {t(profileData.narrative.en[0], profileData.narrative.id[0])}
               </p>

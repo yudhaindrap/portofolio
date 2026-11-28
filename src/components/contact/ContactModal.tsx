@@ -52,7 +52,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
           <h3 className="text-xl font-bold text-white">
             {t('Send a Message', 'Kirim Pesan')}
           </h3>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-400 text-justify">
             {t(
               'Launches your email client with pre-filled details to ensure direct delivery.',
               'Membuka aplikasi email Anda dengan format siap kirim langsung ke email saya.'

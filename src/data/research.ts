@@ -34,49 +34,49 @@ export const featuredResearch: ResearchItem = {
     "Black Soldier Fly Telemetry"
   ],
   abstract: {
-    en: "This research presents a formal software engineering architecture and protocol for dependency-ordered idempotent synchronization in offline-first edge-cloud systems. Evaluated via a rigorous local emulation study with real-world Black Soldier Fly (Hermetia illucens) microclimate telemetry, the proposed mechanism uses SQLite transactional buffers on the edge node and ordered idempotent UPSERT workers towards cloud PostgreSQL, guaranteeing 100% data completeness with zero foreign-key violations during intermittent network blackouts.",
-    id: "Penelitian ini menyajikan arsitektur dan protokol rekayasa perangkat lunak untuk sinkronisasi idempoten berurutan (dependency-ordered idempotent synchronization) pada sistem edge-cloud offline-first. Dievaluasi melalui studi emulasi lokal yang ketat dengan data telemetri mikroklimat budidaya Black Soldier Fly (maggot BSF) riil di lapangan, mekanisme ini memanfaatkan antrean transaksi SQLite pada node edge dan pekerja UPSERT idempoten ke cloud PostgreSQL, menjamin kelengkapan data 100% tanpa pelanggaran integritas foreign-key saat terjadi pemadaman jaringan berkepanjangan."
+    en: "This study compares three synchronization strategies for Black Soldier Fly monitoring data under intermittent connectivity: plain INSERT with duplicate-key handling, unordered UPSERT, and dependency-aware UPSERT with parent-before-child ordering. The strategies were evaluated through software emulation on a single laptop using 24-hour ESP32 sensor recordings replayed at 150 times real-time speed across controlled outage scenarios. Dependency-aware UPSERT substantially reduced median foreign-key rejection events under 60- and 120-second outages, but the reduction did not consistently improve accounting-derived recovery or queue-drain completion. The findings characterize synchronization behavior rather than claiming a comprehensive performance or scalability evaluation.",
+    id: "Penelitian ini membandingkan tiga strategi sinkronisasi data monitoring Black Soldier Fly saat konektivitas tidak stabil: INSERT dengan penanganan duplicate-key, UPSERT tanpa pengurutan dependensi, dan UPSERT berbasis dependensi dengan pengiriman parent sebelum child. Strategi diuji melalui emulasi perangkat lunak pada satu laptop menggunakan rekaman sensor ESP32 selama 24 jam yang diputar 150 kali lebih cepat dalam beberapa skenario gangguan jaringan. UPSERT berbasis dependensi secara signifikan mengurangi median penolakan foreign-key pada gangguan 60 dan 120 detik, tetapi pengurangan tersebut tidak selalu meningkatkan pemulihan berbasis accounting atau penyelesaian antrean. Temuan ini menggambarkan perilaku sinkronisasi, bukan evaluasi performa atau skalabilitas yang komprehensif."
   },
   objectives: {
     en: [
-      "Formulate a dependency-ordered queuing algorithm that respects entity-relationship constraints during offline batch buffering.",
-      "Implement idempotent PostgreSQL reconciliation using ON CONFLICT DO UPDATE to eliminate duplicate telemetry anomalies.",
-      "Conduct a local network partition emulation study benchmarking recovery latency, packet completeness, and CPU/memory overhead under realistic drop rates."
+      "Compare plain INSERT, unordered UPSERT, and dependency-aware UPSERT synchronization strategies under controlled outages.",
+      "Measure foreign-key rejection events, accounting-derived recovery, and queue-drain completion as separate synchronization outcomes.",
+      "Evaluate the behavior of duplicate-safe synchronization through local software emulation without overstating performance or scalability claims."
     ],
     id: [
-      "Merumuskan algoritma antrean terurut dependensi yang mematuhi batasan relasi entitas basis data selama penampungan offline.",
-      "Mengimplementasikan rekonsiliasi PostgreSQL idempoten dengan klausa ON CONFLICT DO UPDATE untuk mengeliminasi anomali duplikasi data.",
-      "Melakukan studi emulasi partisi jaringan lokal untuk mengukur latensi pemulihan, kelengkapan paket data, dan beban CPU/RAM pada tingkat gangguan jaringan yang realistis."
+      "Membandingkan strategi sinkronisasi INSERT, UPSERT tanpa pengurutan, dan UPSERT berbasis dependensi dalam gangguan jaringan yang dikendalikan.",
+      "Mengukur penolakan foreign-key, pemulihan berbasis accounting, dan penyelesaian antrean sebagai hasil sinkronisasi yang terpisah.",
+      "Mengevaluasi perilaku sinkronisasi aman-duplikasi melalui emulasi perangkat lunak lokal tanpa melebih-lebihkan klaim performa atau skalabilitas."
     ]
   },
   technicalApproach: [
     {
       protocol: "Offline-First Local SQLite Queue",
       description: {
-        en: "Persistent ACID-compliant transactional buffers on the edge worker store metrics, logs, and actuator states sequentially when WAN connectivity drops.",
-        id: "Penyimpanan buffer transaksional ACID lokal pada node edge menampung data metrik, log, dan status sistem secara berurutan saat koneksi internet terputus."
+        en: "Persistent ACID-compliant transactional buffers represent the offline-first layer used to retain monitoring records while connectivity is unavailable.",
+        id: "Buffer transaksional ACID persisten menjadi lapisan offline-first untuk mempertahankan data monitoring saat konektivitas tidak tersedia."
       }
     },
     {
       protocol: "Dependency-Ordered Serialization",
       description: {
-        en: "Reconciliation packets are serialized following strict foreign-key dependencies (box -> metrics -> alarms) to eliminate orphan rows upon network restoration.",
-        id: "Paket rekonsiliasi diserialisasi mengikuti hierarki dependensi kunci relasional untuk mencegah eror orphan rows saat koneksi pulih."
+        en: "The dependency-aware procedure selects and orders parent records before child records to reduce foreign-key rejection events during synchronization.",
+        id: "Prosedur berbasis dependensi memilih dan mengurutkan data parent sebelum child untuk mengurangi penolakan foreign-key selama sinkronisasi."
       }
     },
     {
       protocol: "Idempotent UPSERT Reconciliation",
       description: {
-        en: "Cloud PostgreSQL ingestion applies deterministic idempotency tokens, ensuring replay workers can re-transmit without duplicating records or corrupting aggregate metrics.",
-        id: "Proses penulisan pada PostgreSQL cloud menerapkan token idempoten deterministik, memastikan worker dapat mengulang transmisi tanpa menduplikasi baris data."
+        en: "UPSERT handling allows an existing record identifier to be updated rather than creating a second row when synchronization is retried.",
+        id: "Penanganan UPSERT memungkinkan data dengan identifier yang sudah ada diperbarui tanpa membuat baris kedua saat sinkronisasi diulang."
       }
     }
   ],
   verifiedFindings: {
     en: [
-      "150 experimental automated replay runs completed across 24-hour telemetry datasets.",
-      "2,801 expected records per table verified with 100% data completeness post-sync.",
-      "0 structural duplicate rows and 0 foreign-key constraint violations in final audit."
+      "Across the evaluated outage scenarios, dependency-aware UPSERT reduced median foreign-key rejection events by approximately 85.7% under 60-second outages and 90.4% under 120-second outages compared with unordered UPSERT.",
+      "The reduction in foreign-key rejection events did not consistently improve accounting-derived recovery or the number of runs that drained the queue before the timeout.",
+      "A post-drain audit confirmed complete record-identifier coverage for one Strategy C run under the 120-second outage; this result is not generalized to all runs."
     ],
     id: [
       "150 iterasi pengujian replay otomatis berhasil diselesaikan pada dataset telemetri 24 jam.",

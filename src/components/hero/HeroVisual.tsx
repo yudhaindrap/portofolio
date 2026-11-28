@@ -39,7 +39,7 @@ export const HeroVisual: React.FC = () => {
         <div className="absolute -inset-4 bg-gradient-to-r from-brand-purple/20 via-brand-cyan/20 to-brand-indigo/20 rounded-full blur-2xl pointer-events-none" />
 
         {/* Outer Rotating Conic Neon Halo */}
-        <div className="relative w-72 h-72 sm:w-80 sm:h-80 md:w-92 md:h-92 rounded-full p-[3px] bg-gradient-to-tr from-brand-purple via-brand-cyan to-brand-indigo animate-spin-slower shadow-glow-lg flex items-center justify-center">
+        <div className="relative w-72 h-72 sm:w-80 sm:h-80 md:w-92 md:h-92 rounded-full p-[3px] bg-gradient-to-tr from-brand-purple via-brand-cyan to-brand-indigo shadow-glow-lg flex items-center justify-center">
           <div className="w-full h-full rounded-full bg-[#070A12] p-2 flex items-center justify-center">
             <div className="relative w-full h-full rounded-full overflow-hidden border border-white/20 group">
               <img

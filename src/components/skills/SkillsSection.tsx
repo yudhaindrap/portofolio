@@ -52,7 +52,7 @@ export const SkillsSection: React.FC = () => {
           <h2 className="text-3xl font-extrabold text-white tracking-tight">
             {t('Technologies & Core Capabilities', 'Teknologi & Kompetensi Inti')}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-400 font-light">
+          <p className="text-xs sm:text-sm text-slate-400 font-light text-justify">
             {t(
               'Distinguishing direct implementation, research benchmarks, and collaborative engineering.',
               'Membedakan implementasi langsung, tolok ukur riset, dan rekayasa kolaboratif.'
@@ -94,7 +94,7 @@ export const SkillsSection: React.FC = () => {
                         <span className="text-xs font-semibold text-white">{skill.name}</span>
                         {getBadge(skill.level)}
                       </div>
-                      <p className="text-[11px] text-slate-400 font-light mb-2">{skill.highlight}</p>
+                      <p className="text-[11px] text-slate-400 font-light mb-2 text-justify">{skill.highlight}</p>
                     </div>
 
                     <div>

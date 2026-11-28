@@ -44,7 +44,6 @@ export const certificationsData: CertificationItem[] = [
     badgeCode: "HUAWEI-HCIA-AI-V3.5",
     date: "December 2025",
     driveUrl: "https://drive.google.com/file/d/1o3yFNXHrZxdqmkDXcsipQCEQpeOmTd7T/view?usp=sharing",
-    image: "/images/cert-hcia.jpg",
     skills: [
       "Machine Learning Algorithms",
       "Deep Neural Networks",

@@ -67,11 +67,11 @@ export const HeroSection: React.FC = () => {
             </div>
 
             {/* Subtitle & Professional Intro */}
-            <p className="text-base sm:text-lg text-slate-300 max-w-2xl font-light leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-300 max-w-2xl font-light leading-relaxed text-justify">
               {profileData.tagline}
             </p>
 
-            <p className="text-sm sm:text-base text-slate-400 max-w-xl leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-400 max-w-xl leading-relaxed text-justify">
               {t(profileData.bio.en, profileData.bio.id)}
             </p>
 

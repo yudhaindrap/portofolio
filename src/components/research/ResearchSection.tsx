@@ -21,7 +21,7 @@ export const ResearchSection: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             {t('Distributed Systems & Synchronization Protocols', 'Sistem Terdistribusi & Protokol Sinkronisasi')}
           </h2>
-          <p className="text-sm sm:text-base text-slate-400 font-light max-w-2xl">
+          <p className="text-sm sm:text-base text-slate-400 font-light max-w-2xl text-justify">
             {t(
               'Peer-reviewed systems engineering research evaluating offline-first data reconciliation, dependency-ordered SQLite buffering, and idempotent cloud PostgreSQL UPSERT under network partitions.',
               'Penelitian rekayasa sistem peer-reviewed yang mengevaluasi rekonsiliasi data offline-first, buffer SQLite berurutan, dan UPSERT PostgreSQL idempoten saat pemadaman jaringan.'
@@ -49,7 +49,7 @@ export const ResearchSection: React.FC = () => {
             <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug">
               {featuredResearch.title}
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light text-justify">
               {t(featuredResearch.abstract.en, featuredResearch.abstract.id)}
             </p>
           </div>
@@ -79,7 +79,7 @@ export const ResearchSection: React.FC = () => {
                   {idx === 2 && <BookOpen className="w-4 h-4 text-emerald-400" />}
                   <span>{item.protocol}</span>
                 </div>
-                <p className="text-xs text-slate-400 leading-relaxed font-light">
+                <p className="text-xs text-slate-400 leading-relaxed font-light text-justify">
                   {t(item.description.en, item.description.id)}
                 </p>
               </div>

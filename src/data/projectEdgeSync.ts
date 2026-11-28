@@ -3,19 +3,19 @@ import type { ProjectItem } from './projectTypes';
 export const edgeSyncProject: ProjectItem = {
   id: "edge-cloud-research",
   number: "02",
-  title: "Resilient Edge-Cloud Synchronization Research",
-  category: "Research | Edge Computing | IoT | Distributed Systems",
+  title: "Dependency-Ordered Idempotent Synchronization for Offline-First Edge-Cloud IoT: A Local Emulation Study with Black Soldier Fly Monitoring Data",
+  category: "Research | Distributed Systems | Offline-First IoT",
   shortDescription: {
-    en: "Resilient Edge-Cloud telemetry synchronization combining multi-protocol messaging and offline recovery.",
-    id: "Riset sinkronisasi data Edge-Cloud dengan telemetri multi-protokol dan pemulihan offline berkonsistensi tinggi."
+    en: "An IEEE research study comparing dependency-aware synchronization strategies for Black Soldier Fly monitoring data under emulated network outages.",
+    id: "Riset yang dipublikasikan melalui IEEE tentang perbandingan strategi sinkronisasi berbasis dependensi untuk data monitoring Black Soldier Fly dalam simulasi gangguan jaringan."
   },
   overview: {
-    en: "A research project investigating resilient data synchronization between edge and cloud environments for IoT-based cultivation. Evaluated multi-protocol telemetry, edge-side SQLite buffering, retry mechanisms, and PostgreSQL UPSERT strategies under fault-injected disconnections.",
-    id: "Proyek riset arsitektur sinkronisasi data yang tangguh antara edge dan cloud untuk IoT. Mengevaluasi telemetri MQTT, buffer lokal SQLite, mekanisme retry, dan strategi UPSERT PostgreSQL di bawah simulasi pemutusan jaringan."
+    en: "This study evaluates three duplicate-safe synchronization strategies for Black Soldier Fly monitoring data: plain INSERT with duplicate-key handling, unordered UPSERT, and dependency-aware UPSERT with parent-before-child ordering. The experiment uses a laptop-based software emulation of 24-hour sensor recordings replayed at 150 times real-time speed, with outages lasting 30, 60, and 120 seconds.",
+    id: "Studi ini mengevaluasi tiga strategi sinkronisasi aman-duplikasi untuk data monitoring Black Soldier Fly: INSERT dengan penanganan duplicate-key, UPSERT tanpa pengurutan dependensi, dan UPSERT berbasis dependensi dengan pengiriman parent sebelum child. Eksperimen menggunakan emulasi perangkat lunak berbasis laptop atas rekaman sensor 24 jam yang diputar 150 kali lebih cepat, dengan gangguan jaringan selama 30, 60, dan 120 detik."
   },
   context: {
-    en: "Academic Research Experiment. Tested via laptop-based logical deployment with 150 automated replay iterations of 24-hour IoT telemetry data.",
-    id: "Eksperimen Riset Akademik. Diuji melalui logical deployment berbasis laptop dengan 150 iterasi replay data rekaman sensor 24 jam."
+    en: "IEEE (Institute of Electrical and Electronics Engineers) is the publication organization/venue for this research. The study is a local software emulation, not a live physical edge-cloud deployment.",
+    id: "IEEE (Institute of Electrical and Electronics Engineers) merupakan organisasi atau wadah publikasi untuk riset ini. Studi ini berupa emulasi perangkat lunak lokal, bukan deployment edge-cloud fisik secara langsung."
   },
   individualRole: {
     en: [
@@ -38,9 +38,9 @@ export const edgeSyncProject: ProjectItem = {
   ],
   keyContributions: {
     en: [
-      "Executed 150 benchmark replay runs processing 2,800 telemetry samples per run (plus initialization record).",
-      "Achieved 100% data completeness with exactly 2,801 verified records across all audit tables.",
-      "Guaranteed 0 structural duplicates and 0 foreign-key constraint violations in final post-sync verification."
+      "Compared three duplicate-safe synchronization strategies under 30-, 60-, and 120-second emulated network outages.",
+      "Dependency-aware UPSERT reduced median foreign-key rejection events by approximately 85.7% under 60-second outages and 90.4% under 120-second outages compared with unordered UPSERT.",
+      "The findings distinguish fewer foreign-key rejections from overall recovery and queue-drain completion; the study is not a comprehensive performance or scalability evaluation."
     ],
     id: [
       "Mengeksekusi 150 iterasi replay tolok ukur memproses 2.800 sampel per run (ditambah 1 record inisialisasi).",
@@ -60,14 +60,13 @@ export const edgeSyncProject: ProjectItem = {
       }
     }
   ],
-  image: "/images/edge-cloud-benchmark.png",
   stats: [
     { label: { en: "Completeness", id: "Kelengkapan" }, value: "100%" },
     { label: { en: "Benchmark Runs", id: "Iterasi Replay" }, value: "150 Iterations" },
     { label: { en: "Duplicates", id: "Duplikasi" }, value: "0 Records" }
   ],
   architecturalNote: {
-    en: "This research experiment was conducted using a laptop-based logical deployment with replayed IoT telemetry data, not a physical Raspberry Pi deployment.",
-    id: "Eksperimen riset ini dijalankan menggunakan logical deployment berbasis laptop dengan replayed data telemetri IoT, bukan pengujian fisik Raspberry Pi."
+    en: "The evaluation was conducted through software emulation on a single laptop. It compares synchronization outcomes under controlled outages, but it does not measure comprehensive CPU, memory, network, ordering, or scalability overhead.",
+    id: "Evaluasi dilakukan melalui emulasi perangkat lunak pada satu laptop. Studi ini membandingkan hasil sinkronisasi dalam gangguan jaringan yang dikendalikan, tetapi tidak mengukur overhead CPU, memori, jaringan, pengurutan, maupun skalabilitas secara komprehensif."
   }
 };

@@ -40,7 +40,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
           </div>
         </div>
 
-        <div className="space-y-6 text-sm text-slate-300 leading-relaxed">
+        <div className="space-y-6 text-sm text-slate-300 leading-relaxed text-justify">
           <div className="p-4 rounded-xl bg-[#131A2E] border border-white/[0.08] space-y-2">
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-purple-300 font-semibold">{profileData.university}</span>

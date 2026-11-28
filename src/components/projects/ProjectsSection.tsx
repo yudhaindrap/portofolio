@@ -21,7 +21,7 @@ export const ProjectsSection: React.FC = () => {
           <h2 className="text-3xl font-extrabold text-white tracking-tight">
             {t('Engineered Systems & Community Impact', 'Sistem Rekayasa & Dampak Nyata')}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-400 font-light">
+          <p className="text-xs sm:text-sm text-slate-400 font-light text-justify">
             {t(
               'Production web platforms, intelligent prediction services, and public systems featured in verified media.',
               'Platform web produksi, layanan prediksi cerdas, dan sistem informasi yang diliput media pers terverifikasi.'
@@ -62,7 +62,7 @@ export const ProjectsSection: React.FC = () => {
                 <div className="space-y-1">
                   <p className="text-[10px] font-mono text-purple-400 uppercase tracking-wider">{project.category.split('|')[0]}</p>
                   <h3 className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">{project.title}</h3>
-                  <p className="text-xs text-slate-400 font-light line-clamp-2">{t(project.shortDescription.en, project.shortDescription.id)}</p>
+                  <p className="text-xs text-slate-400 font-light line-clamp-2 text-justify">{t(project.shortDescription.en, project.shortDescription.id)}</p>
                 </div>
 
                 <div>

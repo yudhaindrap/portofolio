@@ -29,10 +29,10 @@ export const ContactSection: React.FC = () => {
               <h3 className="text-xl font-bold text-white tracking-tight">
                 {t('Have a project in mind?', 'Tertarik Berkolaborasi?')}
               </h3>
-              <p className="text-xs text-slate-400 font-light leading-relaxed">
+              <p className="text-xs text-slate-400 font-light leading-relaxed text-justify">
                 {t(
-                  "I'm always open to discussing web platforms, enterprise networks, AI pipelines, or systems research.",
-                  'Saya terbuka untuk berdiskusi seputar platform web, jaringan enterprise, model AI, atau riset sistem.'
+                  "I'm open to discussing full-stack web platforms, enterprise networking, AI solutions, distributed systems research, and potential collaborations. Use the contact form to prepare an email, or reach out through Instagram.",
+                  'Saya terbuka untuk berdiskusi tentang platform web full-stack, jaringan enterprise, solusi AI, riset sistem terdistribusi, dan peluang kolaborasi. Gunakan formulir kontak untuk menyiapkan email atau hubungi saya melalui Instagram.'
                 )}
               </p>
             </div>

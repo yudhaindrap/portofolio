@@ -37,7 +37,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
         <div className="space-y-4 text-xs text-slate-300">
           <div className="p-3 rounded-xl bg-[#131A2E] border border-white/[0.08]">
             <h3 className="text-xs font-mono uppercase text-slate-400 mb-1">{t('OVERVIEW', 'RINGKASAN')}</h3>
-            <p className="leading-relaxed">{t(project.overview.en, project.overview.id)}</p>
+            <p className="leading-relaxed text-justify">{t(project.overview.en, project.overview.id)}</p>
           </div>
 
           <div>
@@ -71,8 +71,8 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
               </h3>
               {project.challengesAndSolutions.map((cs, idx) => (
                 <div key={idx} className="p-2 rounded bg-white/[0.02] border border-white/[0.06] space-y-1">
-                  <p className="text-rose-300"><span className="text-slate-400">Problem: </span>{t(cs.challenge.en, cs.challenge.id)}</p>
-                  <p className="text-emerald-300"><span className="text-slate-400">Solution: </span>{t(cs.solution.en, cs.solution.id)}</p>
+                  <p className="text-rose-300 text-justify"><span className="text-slate-400">Problem: </span>{t(cs.challenge.en, cs.challenge.id)}</p>
+                  <p className="text-emerald-300 text-justify"><span className="text-slate-400">Solution: </span>{t(cs.solution.en, cs.solution.id)}</p>
                 </div>
               ))}
             </div>
